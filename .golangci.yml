@@ -3,7 +3,11 @@ linters:
   default: all
   # enable:
   # - wsl_v5
+  enable:
+  - gomodguard_v2
   disable:
+  # Use gomodguard_v2 as gomodguard is deprecated
+  - gomodguard
   - wsl_v5
   - wsl
   - nlreturn

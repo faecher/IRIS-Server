@@ -38,7 +38,7 @@ var (
 func InitMCPClient(config config.MCPConfig) {
 	clientTransport, ok := mcpClient.Transport.(*http.Transport)
 	if ok {
-		clientTransport.TLSClientConfig.InsecureSkipVerify = !config.EnableSSLVerification
+		clientTransport.TLSClientConfig.InsecureSkipVerify = !config.EnableSSLVerification // #nosec G402
 	}
 
 	mcpClient.Timeout = time.Duration(config.RequestTimeout) * time.Second
